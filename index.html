@@ -1,0 +1,901 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Christmas Gift ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg, #ffe4ef, #fffaff, #ffd6e7);
+    color: #bd5480;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.snow {
+    position: absolute;
+    top: -20px;
+    color: white;
+    text-shadow: 0 0 8px #ff9fc4;
+    animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.page.active {
+    display: flex;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 29px;
+    color: #e45e98;
+    text-shadow: 0 3px 15px #ffb5d2;
+    margin-bottom: 12px;
+}
+
+.description {
+    font-size: 15px;
+    color: #bc7090;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* HỘP QUÀ */
+
+.gift-area {
+    width: 240px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+}
+
+.gift {
+    position: relative;
+    width: 165px;
+    height: 130px;
+    animation: giftFloat 2s infinite ease-in-out;
+    filter: drop-shadow(0 12px 12px #d66b9c55);
+}
+
+@keyframes giftFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 155px;
+    height: 100px;
+    left: 5px;
+    background: linear-gradient(135deg,#ff9fc5,#f66f9f);
+    border: 3px solid white;
+    border-radius: 8px;
+}
+
+.gift-body::before {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 100%;
+    left: 61px;
+    background: #fff1f7;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    width: 165px;
+    height: 32px;
+    border: 3px solid white;
+    border-radius: 8px;
+    background: #ed6c9e;
+    z-index: 3;
+    transition: 1s ease;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    left: 66px;
+    width: 27px;
+    height: 100%;
+    background: #fff1f7;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -25px;
+    left: 58px;
+    font-size: 48px;
+    z-index: 4;
+    transition: 1s;
+}
+
+.gift.open .gift-lid {
+    transform: translateY(-95px) rotate(-20deg);
+}
+
+.gift.open .gift-bow {
+    transform: translateY(-95px) rotate(30deg);
+    opacity: 0;
+}
+
+.main-btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(135deg,#ff77a9,#ffa8ca);
+    box-shadow: 0 5px 18px #dc729b66;
+    margin: 12px 0;
+    transition: .3s;
+}
+
+.main-btn:active {
+    transform: scale(.94);
+}
+
+/* ẢNH KỶ NIỆM */
+
+#photos-page {
+    justify-content: flex-start;
+    padding-top: 55px;
+    padding-bottom: 40px;
+}
+
+.photo-counter {
+    background: #fff;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 13px;
+    margin: 5px 0 20px;
+    box-shadow: 0 3px 12px #e7a3bd55;
+}
+
+.photo-card {
+    width: min(85vw, 330px);
+    background: white;
+    padding: 12px 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px #b65d8650;
+    transform: rotate(-3deg) scale(.8);
+    opacity: 0;
+    transition: .8s ease;
+    display: none;
+}
+
+.photo-card.show {
+    display: block;
+    animation: photoIn .8s forwards;
+}
+
+@keyframes photoIn {
+    from {
+        opacity: 0;
+        transform: translateY(45px) rotate(8deg) scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg) scale(1);
+    }
+}
+
+.photo-card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px;
+    background: #ffe6f0;
+}
+
+.photo-caption {
+    color: #d65b91;
+    font-size: 17px;
+    margin-top: 15px;
+    font-family: Georgia, serif;
+}
+
+.photo-number {
+    font-size: 12px;
+    color: #ce90a9;
+    margin-top: 5px;
+}
+
+.photo-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+/* THƯ TÌNH */
+
+#letter-page {
+    padding: 35px 18px;
+}
+
+.envelope-area {
+    width: 290px;
+    height: 210px;
+    position: relative;
+    margin: 30px auto;
+    perspective: 800px;
+}
+
+.envelope {
+    width: 100%;
+    height: 170px;
+    position: absolute;
+    bottom: 0;
+    background: #ffabc9;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px #ce679755;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 145px solid #ffcade;
+    border-right: 145px solid #ffcade;
+    border-top: 100px solid transparent;
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-top: 105px solid #f47da9;
+    transform-origin: top;
+    transition: 1s;
+    z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.letter-paper {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: 270px;
+    min-height: 150px;
+    padding: 20px 16px;
+    background: #fffafd;
+    border-radius: 7px;
+    opacity: 0;
+    transition: 1.2s;
+    z-index: 2;
+    box-shadow: 0 3px 15px #d88baa33;
+}
+
+.envelope.open .letter-paper {
+    opacity: 1;
+    transform: translateY(-115px);
+    transition-delay: .7s;
+}
+
+.letter-paper h2 {
+    color: #e65f98;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.letter-paper p {
+    color: #a9577c;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.signature {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #e45c95;
+}
+
+#letter-content {
+    display: none;
+    width: min(90vw, 370px);
+    background: #fffafd;
+    border: 2px solid white;
+    border-radius: 18px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 30px #d17da455;
+    line-height: 1.9;
+    animation: appear 1s ease;
+}
+
+#letter-content h2 {
+    color: #e45e98;
+    margin-bottom: 15px;
+}
+
+#letter-content p {
+    color: #a9577c;
+    font-size: 15px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    z-index: 25;
+    pointer-events: none;
+    animation: heartFly 4s linear forwards;
+}
+
+@keyframes heartFly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* NHẠC */
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 50;
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: white;
+    color: #dc6195;
+    box-shadow: 0 3px 12px #c76d9855;
+    font-size: 13px;
+}
+
+.footer {
+    color: #cb83a3;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media(max-width:380px) {
+    h1 { font-size: 25px; }
+    .photo-card img { height: 290px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow-container"></div>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    🎵 Bật nhạc
+</button>
+
+<!-- TRANG 1: HỘP QUÀ -->
+
+<section class="page active" id="home-page">
+
+    <h1>🎄 Merry Christmas 🎄</h1>
+
+    <p class="description">
+        Anh có một món quà nhỏ muốn dành tặng em... 💗
+        <br>
+        Em có muốn mở nó không?
+    </p>
+
+    <div class="gift-area">
+        <div class="gift" id="gift">
+            <div class="gift-lid"></div>
+            <div class="gift-bow">🎀</div>
+            <div class="gift-body"></div>
+        </div>
+    </div>
+
+    <button class="main-btn" onclick="openGift()">
+        🎁 Mở món quà
+    </button>
+
+    <p class="footer">Một món quà được làm bằng cả trái tim ❤️</p>
+
+</section>
+
+
+<!-- TRANG 2: ẢNH KỶ NIỆM -->
+
+<section class="page" id="photos-page">
+
+    <h1>💗 Anh Yêu Em 💗</h1>
+
+    <p class="description">
+        Những khoảnh khắc anh luôn muốn lưu giữ...
+    </p>
+
+    <div class="photo-counter" id="counter">
+        Ảnh 1 / 5
+    </div>
+
+    <div class="photo-card" id="photoCard">
+
+        <img id="photoImage" src="images/anh1.jpg"
+             alt="Kỷ niệm của chúng mình"
+             onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';">
+
+        <div id="photoFallback"
+             style="display:none;height:330px;background:#ffe6f0;
+             color:#d65b91;align-items:center;justify-content:center;
+             flex-direction:column;border-radius:4px;padding:20px;">
+            <span style="font-size:45px;">💗</span>
+            <span>Hãy thêm ảnh vào thư mục images nhé!</span>
+        </div>
+
+        <div class="photo-caption" id="caption">
+            Khoảnh khắc đầu tiên ❤️
+        </div>
+
+        <div class="photo-number" id="photoNumber">
+            Memory 01
+        </div>
+
+    </div>
+
+    <div class="photo-controls">
+        <button class="main-btn" id="nextBtn" onclick="nextPhoto()">
+            Ảnh tiếp theo 💕
+        </button>
+    </div>
+
+    <p class="footer">Mỗi bức ảnh là một kỷ niệm đáng nhớ ✨</p>
+
+</section>
+
+
+<!-- TRANG 3: BỨC THƯ -->
+
+<section class="page" id="letter-page">
+
+    <h1>💌 Một điều cuối cùng...</h1>
+
+    <p class="description">
+        Anh còn một món quà cuối cùng muốn gửi đến em.
+    </p>
+
+    <div class="envelope-area">
+        <div class="envelope" id="envelope">
+
+            <div class="letter-paper">
+                <h2>Em yêu 💗</h2>
+                <p>
+                    Merry Christmas!
+                    <br>
+                    Anh có một điều muốn nói với em...
+                </p>
+            </div>
+
+            <div class="envelope-flap"></div>
+
+        </div>
+    </div>
+
+    <button class="main-btn" id="letterBtn" onclick="openLetter()">
+        💌 Mở bức thư
+    </button>
+
+    <div id="letter-content">
+        <h2>🎄 Merry Christmas 🎄</h2>
+
+        <p>
+            Cảm ơn bé vì đã xuất hiện trong cuộc đời anh.
+            <br><br>
+
+            Mong rằng mùa Noel này và nhiều mùa Noel sau nữa,
+            chúng ta vẫn luôn có nhau ❤️
+            <br><br>
+
+            Chúc bé luôn vui vẻ, hạnh phúc và có thật nhiều
+            những điều tốt đẹp trong cuộc sống.
+            <br><br>
+
+            Cảm ơn bé vì đã là một món quà đặc biệt
+            trong cuộc đời anh.
+        </p>
+
+        <div class="signature">
+            Anh thương bé nhiều lắm! 💗
+            <br>
+            Nguyễn Lê Quốc Huy ❤️
+        </div>
+
+        <div style="font-size:35px;margin-top:15px;">
+            🎄 💗 🎁
+        </div>
+
+    </div>
+
+    <button class="main-btn" onclick="restartGift()">
+        ↻ Xem lại món quà
+    </button>
+
+    <p class="footer">Made with love, just for you ❤️</p>
+
+</section>
+
+
+<script>
+
+// CHUYỂN TRANG
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// TUYẾT RƠI
+
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.opacity = Math.random() * 0.8 + 0.2;
+    snow.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.getElementById("snow-container").appendChild(snow);
+
+    setTimeout(() => snow.remove(), 9000);
+}
+
+setInterval(createSnow, 220);
+
+
+// TRÁI TIM BAY
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💕","💗","💖","💘"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+}
+
+let heartTimer = null;
+
+function startHearts() {
+    if (heartTimer) return;
+    heartTimer = setInterval(createHeart, 500);
+}
+
+
+// MỞ HỘP QUÀ
+
+function openGift() {
+
+    const gift = document.getElementById("gift");
+
+    gift.classList.add("open");
+
+    setTimeout(() => {
+        showPage("photos-page");
+        showPhoto(0);
+        startHearts();
+    }, 1300);
+}
+
+
+// DANH SÁCH ẢNH
+
+const photos = [
+    {
+        src: "https://cdn.discordapp.com/attachments/1565866219020615780/1577535206737313922/cuc_dang.jpg?ex=6b10e9a6&is=6b0f9826&hm=d8de52853307aa98f1ee523b1ddf30cb6d7b238cf7ebfe2948f92acb0e026178&",
+        caption: "Khoảnh khắc đầu tiên ❤️"
+    },
+    {
+        src: "https://cdn.discordapp.com/attachments/1565866219020615780/1577535262395727913/IMG_20260912_180014.jpg?ex=6b10e9b3&is=6b0f9833&hm=31d2beecd6d70da81f09cb937f2e89637a5526db4a94dbd36fc7547c585fbec1&",
+        caption: "Một kỷ niệm thật đẹp 💗"
+    },
+    {
+        src: "https://cdn.discordapp.com/attachments/1565866219020615780/1577535346701242410/ai_repair_20250312222347256.jpg?ex=6b10e9c7&is=6b0f9847&hm=6b574621c91c613d9cc0b113c4ce1b4565da080ef3b8f8b701e7d85aff999342&",
+        caption: "Luôn trân trọng những phút giây này 💕"
+    },
+    {
+        src: "https://cdn.discordapp.com/attachments/1565866219020615780/1577535402817093643/retouch_2026092712324356.jpg?ex=6b10e9d5&is=6b0f9855&hm=58d53bedf5d0be291a51c3cd193d79af81dfbf6d9cad732fc13dd21fe8b75ac0&",
+        caption: "Mong chúng ta luôn bên nhau 💖"
+    },
+    {
+        src: "https://cdn.discordapp.com/attachments/1565866219020615780/1579329818393186334/file_00000000ac0881fa95dee2539cc8ab58.png?ex=6b177103&is=6b161f83&hm=4d5db28ae656a626c9d8f6a79e9b1a387d58848c2b2dbad25bdbd09d2bf6b2a5&",
+        caption: "Cùng nhau viết tiếp câu chuyện nhé! ❤️"
+    }
+];
+
+let currentPhoto = 0;
+
+
+// HIỂN THỊ ẢNH
+
+function showPhoto(index) {
+
+    currentPhoto = index;
+
+    const card = document.getElementById("photoCard");
+    const img = document.getElementById("photoImage");
+    const fallback = document.getElementById("photoFallback");
+
+    card.classList.remove("show");
+
+    setTimeout(() => {
+
+        img.style.display = "block";
+        fallback.style.display = "none";
+
+        img.src = photos[index].src;
+
+        document.getElementById("caption").innerText =
+            photos[index].caption;
+
+        document.getElementById("photoNumber").innerText =
+            "Memory 0" + (index + 1);
+
+        document.getElementById("counter").innerText =
+            "Ảnh " + (index + 1) + " / 5";
+
+        const nextBtn = document.getElementById("nextBtn");
+
+        nextBtn.innerText = index === 4
+            ? "Đọc thư tình 💌"
+            : "Ảnh tiếp theo 💕";
+
+        card.classList.add("show");
+
+    }, 250);
+}
+
+
+// CHUYỂN ẢNH
+
+function nextPhoto() {
+
+    if (currentPhoto < photos.length - 1) {
+
+        showPhoto(currentPhoto + 1);
+
+    } else {
+
+        showPage("letter-page");
+        startHearts();
+
+    }
+}
+
+
+// MỞ THƯ
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    document.getElementById("letterBtn").style.display = "none";
+
+    setTimeout(() => {
+
+        document.getElementById("letter-content").style.display = "block";
+
+        startHearts();
+
+    }, 1700);
+}
+
+
+// XEM LẠI
+
+function restartGift() {
+
+    document.getElementById("gift").classList.remove("open");
+
+    document.getElementById("envelope").classList.remove("open");
+
+    document.getElementById("letterBtn").style.display = "inline-block";
+
+    document.getElementById("letter-content").style.display = "none";
+
+    showPage("home-page");
+}
+
+
+// NHẠC NOEL PIANO TỰ TẠO
+// Nhạc chỉ bắt đầu sau khi người dùng nhấn nút.
+
+let audioContext = null;
+let musicPlaying = false;
+let melodyTimer = null;
+let noteIndex = 0;
+
+const melody = [
+    [659, 0.35], [659, 0.35], [659, 0.7],
+    [659, 0.35], [659, 0.35], [659, 0.7],
+    [659, 0.35], [784, 0.35], [523, 0.45],
+    [587, 0.35], [659, 0.9],
+    [698, 0.35], [698, 0.35], [698, 0.45],
+    [698, 0.35], [659, 0.35], [659, 0.35],
+    [659, 0.35], [659, 0.35], [587, 0.35],
+    [587, 0.35], [659, 0.35], [587, 0.7],
+    [784, 0.7]
+];
+
+function playNote(frequency, duration) {
+
+    if (!audioContext || audioContext.state !== "running") return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0, audioContext.currentTime);
+
+    gain.gain.linearRampToValueAtTime(
+        0.12, audioContext.currentTime + 0.04
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration + 0.05);
+}
+
+function startMusic() {
+
+    if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioCtx) {
+            alert("Trình duyệt không hỗ trợ phát nhạc.");
+            return;
+        }
+
+        audioContext = new AudioCtx();
+    }
+
+    audioContext.resume().then(() => {
+
+        musicPlaying = true;
+
+        document.getElementById("musicBtn").innerText =
+            "🎵 Tắt nhạc";
+
+        playMelody();
+
+    });
+}
+
+function playMelody() {
+
+    if (!musicPlaying) return;
+
+    const [frequency, duration] = melody[noteIndex];
+
+    playNote(frequency, duration * 0.9);
+
+    noteIndex = (noteIndex + 1) % melody.length;
+
+    melodyTimer = setTimeout(
+        playMelody,
+        duration * 1000
+    );
+}
+
+function stopMusic() {
+
+    musicPlaying = false;
+
+    clearTimeout(melodyTimer);
+
+    if (audioContext) {
+        audioContext.suspend();
+    }
+
+    document.getElementById("musicBtn").innerText =
+        "🎵 Bật nhạc";
+}
+
+function toggleMusic() {
+
+    if (musicPlaying) {
+        stopMusic();
+    } else {
+        startMusic();
+    }
+}
+
+</script>
+
+</body>
+</html>
